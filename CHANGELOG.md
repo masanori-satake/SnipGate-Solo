@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.0.8] - 2026-12-08
+
+### English
+
+- Series-consistency cleanup (no behaviour change): the icon is now 512px (resized from 1024px, same design and margins), matching the rest of the series. CHANGELOG entries now use the series standard form (`### English` followed by `### 日本語`), recorded in AGENTS.md. Added `scripts/update-version.js` (used for this version bump; it generates the standard CHANGELOG form) and `scripts/check-readme-anchors.js`, wired into `npm run lint`. The Restricted Mode / virtual workspace declarations and `engines` (`^1.90.0`) already match the series standard.
+
+### 日本語
+
+- シリーズ不統一の是正です（挙動は不変）。アイコンを1024pxから512pxへリサイズし（デザイン・余白は同じ）、シリーズの他本と揃えました。CHANGELOG の新規エントリはシリーズ標準形（`### English` → `### 日本語`）に統一し、AGENTS.md に規約を明記しました。`scripts/update-version.js` を追加して今回の版上げに使い（生成する CHANGELOG 雛形も標準形です）、`scripts/check-readme-anchors.js` を `npm run lint` に配線しました。制限モード／仮想ワークスペースの宣言と `engines`（`^1.90.0`）は既にシリーズ標準どおりです。
+
 ## [1.0.7] - 2026-12-08
 
 - Series-consistency cleanup (no feature changes): removed the "Current version" / 「現在のバージョン」 lines from the README (both languages), matching the rest of the Solo/Duo/Jam series — the version badges at the top already carry the current version.
