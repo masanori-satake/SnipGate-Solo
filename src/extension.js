@@ -105,7 +105,7 @@ async function evaluateDocument(document) {
   const relPath = core.normalizeRelPath(
     path.relative(folder.uri.fsPath, document.uri.fsPath),
   );
-  const config = vscode.workspace.getConfiguration('snipGate', document.uri);
+  const config = vscode.workspace.getConfiguration('snipgate', document.uri);
   const configuredRules = config.get('rules', []);
   const allRules = Array.isArray(configuredRules) ? configuredRules : [];
   if (allRules.length > core.MAX_RULES) {
@@ -272,10 +272,10 @@ function activate(context) {
     vscode.languages.registerCompletionItemProvider({ scheme: 'file' }, provider),
   );
   context.subscriptions.push(
-    vscode.commands.registerCommand('snipGate.showMatches', showMatches),
+    vscode.commands.registerCommand('snipgate.showMatches', showMatches),
   );
   context.subscriptions.push(
-    vscode.commands.registerCommand('snipGate.reload', () => {
+    vscode.commands.registerCommand('snipgate.reload', () => {
       snippetCache.clear();
       failedFiles.clear();
       loggedProblems.clear();

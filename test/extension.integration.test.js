@@ -16,7 +16,7 @@ const path = require('path');
 const SAMPLE = path.resolve(__dirname, '..', 'sample-workspace');
 const sampleRules = JSON.parse(
   fs.readFileSync(path.join(SAMPLE, '.vscode', 'settings.json'), 'utf8'),
-)['snipGate.rules'];
+)['snipgate.rules'];
 
 // ---- mutable simulation state, swapped per test ----
 let state = { folders: [], rulesByFolder: new Map() };
