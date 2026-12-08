@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.1.1] - 2026-12-09
+
+### English
+
+- Added a screenshot of a gated snippet in the completion list to the README.
+
+### 日本語
+
+- 補完候補に出たスニペットのスクリーンショットをREADMEに追加しました。
+
 ## [1.1.0] - 2026-12-08
 
 ### English

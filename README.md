@@ -1,6 +1,6 @@
 # SnipGate-Solo
 
-[![Version](https://img.shields.io/badge/version-v1.1.0-blue.svg)](package.json)
+[![Version](https://img.shields.io/badge/version-v1.1.1-blue.svg)](package.json)
 [![Visual Studio Marketplace](https://vsmarketplacebadges.dev/version/masanori-satake.snipgate-solo.svg?label=Marketplace&color=blue)](https://marketplace.visualstudio.com/items?itemName=masanori-satake.snipgate-solo)
 [![Open VSX](https://img.shields.io/open-vsx/v/masanori-satake/snipgate-solo?label=Open%20VSX)](https://open-vsx.org/extension/masanori-satake/snipgate-solo)
 [![GitHub release (latest by date)](https://img.shields.io/github/v/release/masanori-satake/SnipGate-Solo)](https://github.com/masanori-satake/SnipGate-Solo/releases)
@@ -17,6 +17,8 @@
 **SnipGate-Solo** is a lightweight, 100% local VS Code extension that shows snippets **only where they belong**. You define rules in `settings.json` — regular expressions matched against the workspace-relative file path — and each rule points to a snippet file. Its snippets appear as completion candidates only in files that match the rule.
 
 Standard snippets are scoped by language (and, in recent VS Code versions, by per-snippet glob `include`/`exclude`). SnipGate-Solo instead gates **whole snippet files** with **regular expressions**, from one central setting.
+
+![A gated snippet appearing in a matching test file](images/snippet-completion.png)
 
 ---
 
@@ -197,6 +199,8 @@ npm run package      # build the VSIX (runs the version check first)
 **SnipGate-Solo** は、スニペットを **出すべき場所でだけ** 出す、軽量で 100% ローカルの VS Code 拡張です。`settings.json` にルールを書きます。各ルールは「ワークスペース相対パスに当てる正規表現」と「対応するスニペットファイルへの相対パス」の組で、合致したファイルでだけ、そのスニペットが補完候補に出ます。
 
 標準のスニペットは言語で出し分けるもので、最近の VS Code ではスニペットごとに glob の `include`/`exclude` も書けます。SnipGate-Solo はそれとは別形状で、**正規表現**で **スニペットファイル丸ごと** を、1か所の設定から出し分けます。
+
+![ルールに一致するテストファイルで補完候補に出たスニペット](images/snippet-completion.png)
 
 ---
 
