@@ -80,9 +80,12 @@
     "test:real": "vscode-test --code-version 1.147.0",
     "check-version": "node scripts/check-version.js",
     "check-version-bump": "node scripts/check-version.js --check-bump",
-    "package": "npm run check-version && npx @vscode/vsce package"
+    "package": "npm run check-version && npx @vscode/vsce package",
+    "update-version": "node scripts/update-version.js",
+    "check-readme-anchors": "node scripts/check-readme-anchors.js",
+    "lint": "npm run check-readme-anchors"
   },
-  "version": "1.0.7",
+  "version": "1.0.8",
   "devDependencies": {
     "@vscode/test-cli": "^0.0.12",
     "@vscode/test-electron": "^2.5.2",
