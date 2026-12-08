@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.7] - 2026-12-08
+
+- Series-consistency cleanup (no feature changes): removed the "Current version" / 「現在のバージョン」 lines from the README (both languages), matching the rest of the Solo/Duo/Jam series — the version badges at the top already carry the current version.
+
+---
+
+- シリーズ不統一の是正です（機能変更はありません）。README の「Current version」／「現在のバージョン」行を日英とも削除し、Solo/Duo/Jam シリーズの他本と揃えました。現在のバージョンは冒頭のバッヂで分かります。
+
 ## [1.0.6] - 2026-11-22
 
 - Development-configuration alignment (no feature changes): `.markdownlint.json` is now excluded from the version-bump check in `scripts/check-version.js` (the same treatment as `.pre-commit-config.yaml`), and the pre-commit hooks fixed missing final newlines in the sample and test workspace settings files.
