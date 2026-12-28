@@ -93,7 +93,7 @@ Updates are delivered through the same channel you installed from.
 
 Files placed **directly** in `.vscode/*.code-snippets` are loaded by VS Code itself as project snippets and appear in **every** file of the workspace — no extension can gate those. Put rule-gated files somewhere VS Code does not auto-load, for example:
 
-```
+```text
 .vscode/snipgate/test.code-snippets
 .vscode/snipgate/components.code-snippets
 ```
@@ -275,7 +275,7 @@ npm run package      # build the VSIX (runs the version check first)
 
 `.vscode/*.code-snippets` の **直下** に置いたファイルは、VS Code 自身がプロジェクトスニペットとして読み込み、ワークスペースの **全ファイル** に出ます。拡張からは止められません。ルールで出し分けたいファイルは、VS Code が自動で読み込まない場所、例えばサブフォルダに置いてください。
 
-```
+```text
 .vscode/snipgate/test.code-snippets
 .vscode/snipgate/components.code-snippets
 ```
