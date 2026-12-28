@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.1.2] - 2026-12-28
+
+### English
+
+- Added direct unit tests for `stripJsonc` and `hasNestedQuantifier` in `test/core.test.js`.
+
+### 日本語
+
+- `test/core.test.js` に `stripJsonc` と `hasNestedQuantifier` の単体テストを追加しました。
+
 ## [1.1.1] - 2026-12-09
 
 ### English

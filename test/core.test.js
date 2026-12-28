@@ -227,3 +227,70 @@ test('joinSnippetPath joins folder and relative path, resolving ..', () => {
     '/ws/shared/common.code-snippets',
   );
 });
+
+test('stripJsonc removes line and block comments', () => {
+  const input = '{\n  // line comment\n  "a": 1, /* block\ncomment */ "b": 2 // trailing\n}';
+  const stripped = core.stripJsonc(input);
+  assert.deepEqual(JSON.parse(stripped), { a: 1, b: 2 });
+});
+
+test('stripJsonc preserves // and /* inside strings and respects escapes', () => {
+  const input = `{
+    "url": "https://example.com/path",
+    "glob": "src/*/*.ts",
+    "block": "/* not a comment */",
+    "escaped": "quote \\" // still string /* still string */"
+  }`;
+  assert.deepEqual(JSON.parse(core.stripJsonc(input)), {
+    url: 'https://example.com/path',
+    glob: 'src/*/*.ts',
+    block: '/* not a comment */',
+    escaped: 'quote " // still string /* still string */',
+  });
+});
+
+test('stripJsonc removes trailing commas while keeping commas inside strings', () => {
+  const input = `{
+    "arr": [1, 2, /* comment */],
+    "obj": { "k": "v", },
+    "str": "a,] b,}"
+  }`;
+  assert.deepEqual(JSON.parse(core.stripJsonc(input)), {
+    arr: [1, 2],
+    obj: { k: 'v' },
+    str: 'a,] b,}',
+  });
+});
+
+test('stripJsonc handles comment-only input', () => {
+  assert.equal(core.stripJsonc('// only a line comment').trim(), '');
+  assert.equal(core.stripJsonc('/* only a block comment */').trim(), '');
+  assert.equal(core.stripJsonc('/* first */\n// second\n').trim(), '');
+});
+
+test('hasNestedQuantifier detects nested quantifiers', () => {
+  for (const bad of ['(a+)+', '(a*)*', '([a-z]+)+', '((a)+)+', '(a?)+', '(a{2})+', '(a+){2,}']) {
+    assert.equal(core.hasNestedQuantifier(bad), true, bad);
+  }
+});
+
+test('hasNestedQuantifier leaves ordinary patterns untouched', () => {
+  for (const good of [
+    '\\.test\\.ts$',
+    '^src/components/',
+    '(^|/)vite\\.config\\.ts$',
+    '(a|b)+',
+    'src/(foo|bar)/',
+    '[a-z]+\\.ts$',
+    'a+b*',
+    '(abc)+',
+  ]) {
+    assert.equal(core.hasNestedQuantifier(good), false, good);
+  }
+});
+
+test('hasNestedQuantifier ignores escaped parens and quantifiers inside character classes', () => {
+  for (const good of ['\\(a+\\)+', '(a\\+)+', '([+])+', '([a*])+', '[(a+)]+', '(a[+])+']) {
+    assert.equal(core.hasNestedQuantifier(good), false, good);
+  }
+});
