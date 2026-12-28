@@ -294,4 +294,3 @@ test('hasNestedQuantifier ignores escaped parens and quantifiers inside characte
     assert.equal(core.hasNestedQuantifier(good), false, good);
   }
 });
-
